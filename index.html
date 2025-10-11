@@ -3,46 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currículo - Vanderley N. de Oliveira</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Dashboard - Vanderley Oliveira</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        /* Custom styles */
+        /* Estilos comuns */
         body {
             font-family: 'Inter', sans-serif;
         }
+
+        /* Estilos do index.html */
         .section-title {
             border-bottom: 2px solid #e5e7eb;
             padding-bottom: 8px;
             margin-bottom: 24px;
             font-size: 1.25rem;
             font-weight: 600;
-            color: #1e3a8a; /* A darker blue for titles */
+            color: #1e3a8a;
         }
-        /* Styles for printing */
+
+        /* Estilos do carta.html */
+        #letter-preview {
+            font-family: 'Lora', serif;
+        }
+        .icon {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Estilos de Impressão */
         @media print {
             body {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
-                font-size: 10pt;
-                background-color: #fff;
             }
-            main {
+            .no-print {
+                display: none !important;
+            }
+            /* Esconde a visualização não ativa durante a impressão */
+            .hidden-print {
+                display: none !important;
+            }
+            #letter-preview {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            /* Estilos de impressão específicos para o conteúdo do currículo */
+            #curriculo-view main {
                 box-shadow: none !important;
                 margin: 0 !important;
                 padding: 1.5rem !important;
-            }
-            .no-print {
-                display: none;
+                font-size: 10pt;
             }
             .print-break-inside-avoid {
                 break-inside: avoid;
             }
-            .section-title {
+            #curriculo-view .section-title {
                 margin-bottom: 12px;
                 padding-bottom: 4px;
                 font-size: 1.1rem;
@@ -52,12 +76,30 @@
 </head>
 <body class="bg-gray-100">
 
-    <main class="container mx-auto max-w-5xl my-10 p-8 sm:p-12 bg-white rounded-xl shadow-2xl">
+    <!-- Navegação do Dashboard -->
+    <header class="bg-white shadow-md no-print">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-gray-800">Painel Profissional</h1>
+                    </div>
+                </div>
+                <div class="flex space-x-4">
+                    <button id="show-curriculo" class="text-white bg-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Currículo</button>
+                    <button id="show-carta" class="text-gray-700 hover:bg-gray-200 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Gerador de Carta</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div id="curriculo-view">
+        <main class="container mx-auto max-w-5xl my-10 p-8 sm:p-12 bg-white rounded-xl shadow-2xl">
         
         <!-- Header Section -->
         <header class="flex flex-col sm:flex-row items-center mb-12 print:mb-6">
             <div class="w-32 h-32 sm:w-36 sm:h-36 mb-6 sm:mb-0 sm:mr-8 flex-shrink-0 print:w-28 print:h-28">
-                <img src="foto-perfil.png" class="rounded-full object-cover border-4 border-white shadow-lg" alt="Foto de Vanderley Oliveira">
+                <img src="assets/foto-perfil.png" class="rounded-full object-cover border-4 border-white shadow-lg" alt="Foto de Vanderley Oliveira">
             </div>
             <div class="text-center sm:text-left">
                 <h1 class="text-4xl md:text-5xl font-bold text-gray-800 tracking-wide print:text-3xl">VANDERLEY NASCIMENTO DE OLIVEIRA</h1>
@@ -219,6 +261,197 @@
             Salvar como PDF / Imprimir
         </button>
     </div>
+    </div>
 
+    <div id="carta-view" class="hidden">
+        <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8 no-print">
+            <h1 class="text-4xl font-bold text-blue-800">Gerador de Carta de Apresentação</h1>
+            <p class="text-gray-600 mt-2">Preencha os campos abaixo para criar uma carta personalizada.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Formulário de Entrada -->
+            <aside class="bg-white p-6 rounded-lg shadow-lg no-print">
+                <h2 class="text-2xl font-semibold mb-6 border-b pb-2">Informações da Vaga</h2>
+                <form id="letter-form" class="space-y-4">
+                    <div>
+                        <label for="company-name" class="block text-sm font-medium text-gray-700">Nome da Empresa</label>
+                        <input type="text" id="company-name" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: Google">
+                    </div>
+                    <div>
+                        <label for="hiring-manager" class="block text-sm font-medium text-gray-700">Nome do Contratante (Opcional)</label>
+                        <input type="text" id="hiring-manager" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: João da Silva">
+                    </div>
+                    <div>
+                        <label for="job-title" class="block text-sm font-medium text-gray-700">Qual a Vaga?</label>
+                        <input type="text" id="job-title" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: Analista de Dados">
+                    </div>
+                    <div>
+                        <label for="job-source" class="block text-sm font-medium text-gray-700">Onde viu a Vaga?</label>
+                        <input type="text" id="job-source" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: LinkedIn">
+                    </div>
+                    <div class="pt-4 flex space-x-4">
+                         <button type="button" id="generate-btn" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Gerar Carta
+                        </button>
+                        <button type="button" onclick="window.print()" class="w-full bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 transition duration-300">
+                            Salvar como PDF
+                        </button>
+                    </div>
+                </form>
+            </aside>
+
+            <!-- Prévia da Carta -->
+            <main>
+                <div id="letter-preview" class="bg-white p-8 md:p-12 rounded-lg shadow-lg" style="width: 210mm; min-height: 297mm; margin: auto;">
+                    <!-- O conteúdo da carta será inserido aqui pelo JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const generateButton = document.getElementById('generate-btn');
+        const letterPreview = document.getElementById('letter-preview');
+
+        // Função para formatar a data
+        function getFormattedDate() {
+            const date = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('pt-BR', options);
+        }
+        
+        // Função principal para gerar a carta
+        function generateLetter() {
+            const companyName = document.getElementById('company-name').value || "[Nome da Empresa]";
+            let hiringManager = document.getElementById('hiring-manager').value;
+            const jobTitle = document.getElementById('job-title').value || "[Nome da Vaga]";
+            const jobSource = document.getElementById('job-source').value || "[Onde Viu a Vaga]";
+            
+            const date = getFormattedDate();
+            
+            let salutation;
+            if (hiringManager) {
+                salutation = `Prezado(a) ${hiringManager},`;
+            } else {
+                salutation = "A quem possa interessar,";
+            }
+
+            const letterHTML = `
+                <div class="mb-8">
+                    <h1 class="text-4xl font-bold text-gray-800 tracking-wide">VANDERLEY N. DE OLIVEIRA</h1>
+                    <div class="flex flex-wrap text-sm text-gray-600 mt-3 gap-x-6 gap-y-1">
+                        <span class="flex items-center">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            (61) 98357-4945
+                        </span>
+                        <span class="flex items-center">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                           conta.vanderleynascimento@gmail.com
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap text-sm text-gray-600 mt-2 gap-x-6 gap-y-1">
+                        <span class="flex items-center">
+                            <svg class="icon" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            linkedin.com/in/vanderleyoliveira
+                        </span>
+                        <span class="flex items-center">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 18a9 9 0 009-9m-9 9a9 9 0 00-9-9"></path></svg>
+                           vanderleynascimento.github.io/vanderley-oliveira
+                        </span>
+                    </div>
+                </div>
+                
+                <hr class="border-gray-300 mb-8">
+
+                <div>
+                    <p class="text-gray-700 mb-6">${date}</p>
+                    
+                    <p class="font-bold text-gray-800">${companyName}</p>
+
+                    <p class="text-gray-700 mt-8 mb-4"><b>Assunto:</b> Candidatura para a vaga de ${jobTitle}</p>
+
+                    <p class="text-gray-700 mb-6">${salutation}</p>
+
+                    <div class="space-y-4 text-justify text-gray-800 leading-relaxed">
+                        <p>
+                            Escrevo para expressar o meu grande interesse na vaga de ${jobTitle}, anunciada no ${jobSource}. Com uma transição de carreira consolidada da gestão de logística para a tecnologia, trago uma combinação única de liderança, visão de processos e competências técnicas em desenvolvimento e análise de dados que acredito estarem perfeitamente alinhadas com as necessidades da sua equipe.
+                        </p>
+                        <p>
+                            Minha trajetória em posições de liderança permitiu-me desenvolver uma forte capacidade de resolução de problemas, gestão de equipes e otimização de fluxos de trabalho. Acredito que esta experiência em ambientes dinâmicos me proporciona uma perspectiva valiosa para a criação de soluções tecnológicas que não só são tecnicamente robustas, mas que também resolvem desafios de negócio reais e melhoram a eficiência operacional.
+                        </p>
+                        <p>
+                            Complementando esta base, a minha formação em Análise e Desenvolvimento de Sistemas e o meu atual curso de Banco de Dados solidificaram as minhas competências técnicas. Tenho um conhecimento prático em análise e manipulação de dados, especialmente na criação de dashboards dinâmicos utilizando HTML, JavaScript e APIs para extração de dados. A minha orientação para o detalhe e a minha paixão por criar interfaces visualmente apelativas e focadas na experiência do usuário (UX) são aspectos que procuro aplicar em todos os meus projetos.
+                        </p>
+                         <p>
+                            Estou entusiasmado com a possibilidade de contribuir para a ${companyName} e acredito que a minha dedicação e o meu conjunto de habilidades diversificado me permitirão gerar um impacto positivo rapidamente. Agradeço a sua atenção e coloco-me à sua inteira disposição para uma entrevista, onde poderei detalhar como as minhas competências podem beneficiar a vossa equipe.
+                        </p>
+                    </div>
+
+                    <div class="mt-12">
+                        <p class="text-gray-800">Atenciosamente,</p>
+                        <p class="font-bold text-gray-800 mt-4">Vanderley Nascimento de Oliveira</p>
+                    </div>
+                </div>
+            `;
+            
+            letterPreview.innerHTML = letterHTML;
+        }
+
+        // Event Listeners
+        generateButton.addEventListener('click', generateLetter);
+        
+        // Gera uma carta inicial com os placeholders
+        window.addEventListener('load', generateLetter);
+    </script>
+    </div>
+
+    <script>
+        // Lógica de troca de visualização
+        const curriculoView = document.getElementById('curriculo-view');
+        const cartaView = document.getElementById('carta-view');
+        const showCurriculoBtn = document.getElementById('show-curriculo');
+        const showCartaBtn = document.getElementById('show-carta');
+
+        function switchView(view) {
+            if (view === 'curriculo') {
+                curriculoView.classList.remove('hidden');
+                cartaView.classList.add('hidden');
+                showCurriculoBtn.classList.add('bg-blue-600', 'text-white');
+                showCurriculoBtn.classList.remove('text-gray-700', 'hover:bg-gray-200');
+                showCartaBtn.classList.add('text-gray-700', 'hover:bg-gray-200');
+                showCartaBtn.classList.remove('bg-blue-600', 'text-white');
+            } else {
+                cartaView.classList.remove('hidden');
+                curriculoView.classList.add('hidden');
+                showCartaBtn.classList.add('bg-blue-600', 'text-white');
+                showCartaBtn.classList.remove('text-gray-700', 'hover:bg-gray-200');
+                showCurriculoBtn.classList.add('text-gray-700', 'hover:bg-gray-200');
+                showCurriculoBtn.classList.remove('bg-blue-600', 'text-white');
+            }
+        }
+
+        showCurriculoBtn.addEventListener('click', () => switchView('curriculo'));
+        showCartaBtn.addEventListener('click', () => switchView('carta'));
+
+        // Lógica para decidir qual visualização mostrar na impressão
+        window.onbeforeprint = () => {
+            if (curriculoView.classList.contains('hidden')) {
+                // Imprimindo a carta
+                curriculoView.classList.add('hidden-print');
+                cartaView.classList.remove('hidden-print');
+            } else {
+                // Imprimindo o currículo
+                cartaView.classList.add('hidden-print');
+                curriculoView.classList.remove('hidden-print');
+            }
+        };
+
+        window.onafterprint = () => {
+            cartaView.classList.remove('hidden-print');
+            curriculoView.classList.remove('hidden-print');
+        };
+    </script>
 </body>
 </html>
